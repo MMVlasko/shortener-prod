@@ -1,0 +1,136 @@
+.header-footer {
+    background-color: #2ecc71;
+    width: 100%;
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header {
+    background-color: #2ecc71;
+    top: 0;
+    justify-content: space-between;
+}
+
+.footer {
+    background-color: #2ecc71;
+    bottom: 0;
+    justify-content: center;
+}
+
+.left-section {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.right-section {
+    position: fixed;
+    right: 1%;
+}
+
+.right-section b {
+    font-size: 1.2em;
+    color: white;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    white-space: nowrap;
+}
+
+.nav-button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.nav-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+}
+
+.nav-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.button-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.button-primary:hover {
+    background-color: #0056b3;
+}
+
+.button-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.button-secondary:hover {
+    background-color: #545b62;
+}
+
+.button-danger {
+    background-color: #dc3545;
+    color: white;
+}
+
+.button-danger:hover {
+    background-color: #c82333;
+}
+
+@media (max-width: 768px) {
+    .header-footer {
+        padding: 10px 15px;
+    }
+    .nav-button {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+    .right-section b {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .left-section {
+        justify-content: center;
+    }
+    .right-section {
+        margin-left: 0;
+        justify-content: center;
+    }
+    .right-section b {
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+main {
+    padding-top: 80px;
+    padding-bottom: 80px;
+    min-height: calc(100vh - 160px);
+}
+
+@media (max-width: 485px) {
+    .right-section {
+        display: none;
+    }
+}
