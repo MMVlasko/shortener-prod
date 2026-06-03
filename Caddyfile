@@ -1,0 +1,39 @@
+{$CADDY_DOMAIN} {
+    encode zstd gzip
+
+    @api path /api/*
+    handle @api {
+        reverse_proxy django:8000
+    }
+
+    handle_path /static/* {
+        root * /srv/static
+        file_server
+    }
+
+    handle_path /media/* {
+        root * /srv/media
+        file_server
+    }
+
+    @spa_files {
+        file {
+            root /srv/spa
+        }
+    }
+    handle @spa_files {
+        root * /srv/spa
+        file_server
+    }
+
+    @spa_routes path / /lk /lk/* /login /login/* /register /register/* /edit-profile /edit-profile/* /link /link/*
+    handle @spa_routes {
+        root * /srv/spa
+        try_files {path} /index.html
+        file_server
+    }
+
+    handle {
+        reverse_proxy django:8000
+    }
+}
