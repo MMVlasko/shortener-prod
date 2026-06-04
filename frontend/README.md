@@ -2,32 +2,36 @@
 
 ### Запуск
 
-1. Создать в корне проекта файл `.env`:
+1. Для production-запуска через `docker compose` создать в корне проекта файл `.env`:
 ```
-VITE_API_URL={адрес бекенда, например, http://localhost:8080}
-```
-
-2. Собрать и запустить контейнер:
-```
-docker-compose build --no-cache
-docker-compose up
+CADDY_DOMAIN={ваш домен}
+SECRET_KEY={секрет Django}
 ```
 
-3. Остановка контейнера:
+2. Собрать и запустить контейнеры:
 ```
-docker-compose down
-```
-
-4. Для запуска в режиме `prod` вместо `dev` в файле `Dockerfile` заменить
-
-```
-CMD ["npm", "run", "dev"]
+docker compose build build-spa django
+docker compose up
 ```
 
-на
+3. `caddy` обслуживает:
+- SPA по `https://{CADDY_DOMAIN}`
+- API по `https://{CADDY_DOMAIN}/api/...`
+- короткие ссылки по `https://{CADDY_DOMAIN}/{short}`
 
+4. Остановка контейнеров:
 ```
-CMD ["npm", "run", "build"]
+docker compose down
+```
+
+### Локальная разработка
+
+Фронтенд ходит в API по same-origin путям `/api/...`, поэтому в production отдельный `VITE_API_URL` не нужен.
+
+Для локальной разработки без Docker:
+```
+npm install
+npm run dev
 ```
 
 ### Страницы

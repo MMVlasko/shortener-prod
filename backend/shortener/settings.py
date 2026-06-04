@@ -9,11 +9,24 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.getenv('SECRET_KEY', '')
 DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
+
+def get_env_origins():
+    origins = ["http://localhost"]
+    app_origin = os.getenv('APP_ORIGIN', '').strip()
+    caddy_domain = os.getenv('CADDY_DOMAIN', '').strip()
+
+    if not app_origin and caddy_domain:
+        app_origin = f'https://{caddy_domain}'
+
+    if app_origin:
+        origins.append(app_origin.rstrip('/'))
+
+    return list(dict.fromkeys(origins))
+
+
 ALLOWED_HOSTS = ['*']
 
-CSRF_TRUSTED_ORIGINS = [
-    "http://localhost",
-]
+CSRF_TRUSTED_ORIGINS = get_env_origins()
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -41,9 +54,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost",
-]
+CORS_ALLOWED_ORIGINS = get_env_origins()
 
 CORS_ALLOW_CREDENTIALS = True
 
@@ -85,10 +96,10 @@ TIME_ZONE = 'Europe/Moscow'
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-MEDIA_URL = 'media/'
+MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
@@ -97,12 +108,12 @@ SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 SESSION_COOKIE_AGE = 1209600
 SESSION_COOKIE_NAME = 'sessionid'
 SESSION_COOKIE_HTTPONLY = True
-SESSION_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = os.getenv('SESSION_COOKIE_SECURE', 'True' if not DEBUG else 'False') == 'True'
 SESSION_COOKIE_SAMESITE = 'Lax'
 
 # CSRF cookie настройки
 CSRF_COOKIE_HTTPONLY = False
-CSRF_COOKIE_SECURE = False
+CSRF_COOKIE_SECURE = os.getenv('CSRF_COOKIE_SECURE', 'True' if not DEBUG else 'False') == 'True'
 CSRF_COOKIE_SAMESITE = 'Lax'
 
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
