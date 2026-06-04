@@ -5,7 +5,7 @@ services:
     container_name: shortener-postgres
     restart: unless-stopped
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/18/docker
     environment:
       - POSTGRES_DB=${DB_NAME:-shortener_db}
       - POSTGRES_USER=${DB_USER:-postgres}
